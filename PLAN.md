@@ -30,6 +30,8 @@ These override anything below that disagrees with them. Add to this list as deci
 | 2026-12-04 | **Hosting is Netlify; form email goes through Resend.** `adapter-netlify`: every page is still prerendered, and only `POST /api/consultation` runs as a function. Form fields: name, email, phone, preferred language, case type (optional), message. Spam defence: Cloudflare Turnstile (required in production), a hidden honeypot field, a minimum fill time, and a per-visitor limit of 5 messages an hour (kept in function memory, so best-effort). Nothing is stored. Netlify deploy previews and branch deploys use `build:review`; old-site redirects live in `netlify.toml`. |
 | 2026-12-04 | **Production bundles carry no review-only content.** A Vite plugin replaces draft posts with empty stubs and drops unconfirmed testimonials in `npm run build`, so they aren't even in the JavaScript. |
 | 2026-12-04 | **Main button says "Contact us" (Hebrew: "צרו קשר")**, not "Book a consultation", everywhere on the site. The consultation itself is still described on the Contact page. |
+| 2026-12-04 | **Main nav has no Contact link;** the "Contact us" button next to it goes to /contact. |
+| 2026-12-04 | **Dark mode is parked** until the firm picks a design option. Plan and estimate are under "Later (parked)". |
 
 ## Goals
 
@@ -197,6 +199,21 @@ Run these seven phases in order, one Claude Code session each, and review the pr
 7. **Polish and check.** Prompt: "Run Lighthouse and axe on every page and fix issues until mobile performance and accessibility are 90+. Add reduced-motion support. Check every Hebrew page at 375 and 1280 px for right-to-left layout bugs. Check every link. List anything that still needs real content from the firm."
 
 Tip: start each session with "Read PLAN.md first." That way Claude Code always works from the same brief.
+
+## Later (parked)
+
+### Dark mode
+
+Do this only after the firm picks a design option, so there is one dark palette to design instead of three.
+
+- **Approach:** follow the visitor's device setting (`prefers-color-scheme: dark`) with no toggle. Most law-firm sites don't have one, so this is polish, not an expectation. A manual toggle adds about an hour: it needs a small inline script in `app.html` that sets the theme before first paint, so pages don't flash white.
+- **Already in place:** colors are role tokens in `src/app.css` (the themes in `src/themes.css` override the same tokens), so dark mode is one more override block. A white logo exists (`src/lib/images/logo-white.svg`).
+- **Work to do:**
+  - Move the roughly 30 hard-coded colors in components into tokens. Most are in ConsultationForm (borders, error red, input backgrounds), the translucent Header and MobileActionBar backgrounds, and card shadows (which need a different treatment on dark).
+  - Pick the dark values: warm charcoal for the off-white sections, a lighter tint of the heading color, and readable shades for the gold proof numbers and the error red.
+  - Switch to the white logo in dark mode. Set the Turnstile widget's `theme` option to `auto`.
+  - Check contrast on every page in EN and HE.
+- **Estimate:** about half a day, including the contrast pass.
 
 ## Compliance and launch checklist
 
