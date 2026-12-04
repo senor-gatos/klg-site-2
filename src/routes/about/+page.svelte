@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { page, attorneys } from '$lib/content';
@@ -13,10 +14,7 @@
 	const showFounded = firm.founded.confirmed || showPlaceholders;
 </script>
 
-<svelte:head>
-	<title>{m.nav_about()} | {m.firm_name()}</title>
-	<meta name="description" content={p.description} />
-</svelte:head>
+<Seo title={m.nav_about()} description={p.description} />
 
 <PageHeader eyebrow={p.eyebrow} title={p.title} lede={p.lede} />
 

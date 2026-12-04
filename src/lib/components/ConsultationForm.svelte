@@ -3,6 +3,7 @@
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { pathFor } from '$lib/i18n';
+	import { track } from '$lib/analytics';
 	import { firm, turnstileSiteKey } from '$lib/site';
 	import { practiceAreas } from '$lib/content';
 	import {
@@ -130,6 +131,7 @@
 			if (widgetId) win().turnstile?.remove(widgetId);
 			widgetId = undefined;
 			status = 'sent';
+			track('Contact form sent', { locale: getLocale() });
 			await tick();
 			sentHeading?.focus();
 			return;

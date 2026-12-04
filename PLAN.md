@@ -31,6 +31,7 @@ These override anything below that disagrees with them. Add to this list as deci
 | 2026-12-04 | **Production bundles carry no review-only content.** A Vite plugin replaces draft posts with empty stubs and drops unconfirmed testimonials in `npm run build`, so they aren't even in the JavaScript. |
 | 2026-12-04 | **Main button says "Contact us" (Hebrew: "צרו קשר")**, not "Book a consultation", everywhere on the site. The consultation itself is still described on the Contact page. |
 | 2026-12-04 | **Main nav has no Contact link;** the "Contact us" button next to it goes to /contact. |
+| 2026-12-04 | **Phase 6 SEO and analytics.** One `<Seo>` component per page (canonical, absolute hreflang, Open Graph, noindex), structured data from `src/lib/seo.ts` (LegalService, Person, Service, Article; confirmed facts only), generated `sitemap.xml` and `robots.txt`. Review builds are noindex and block all crawlers. Live address `https://thekatzlawgroup.com` (no www; change with `PUBLIC_SITE_URL`). Plausible loads only in production when `PUBLIC_PLAUSIBLE_DOMAIN` is set; custom events: Contact form sent, Call click, Email click, Contact us click (language only, no personal details). The form posts to an API endpoint, not a form action, because every page is prerendered. |
 | 2026-12-04 | **Dark mode is parked** until the firm picks a design option. Plan and estimate are under "Later (parked)". |
 
 ## Goals

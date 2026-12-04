@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { pathFor } from '$lib/i18n';
@@ -14,10 +15,7 @@
 	const shown = $derived(topic ? list.filter((p) => p.topic === topic) : list);
 </script>
 
-<svelte:head>
-	<title>{m.nav_resources()} | {m.firm_name()}</title>
-	<meta name="description" content={m.resources_lede()} />
-</svelte:head>
+<Seo title={m.nav_resources()} description={m.resources_lede()} />
 
 <PageHeader eyebrow={m.updates_eyebrow()} title={m.updates_title()} lede={m.resources_lede()} />
 

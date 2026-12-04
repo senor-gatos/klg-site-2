@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+	import { serviceSchema } from '$lib/seo';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { pathFor } from '$lib/i18n';
@@ -12,11 +14,7 @@
 	const area = $derived(data.area);
 </script>
 
-<svelte:head>
-	<title>{area.title} | {m.firm_name()}</title>
-	<meta name="description" content={area.summary} />
-	{#if !area.hasGuide}<meta name="robots" content="noindex" />{/if}
-</svelte:head>
+<Seo title={area.title} description={area.summary} noindex={!area.hasGuide} schema={serviceSchema(area, getLocale())} />
 
 <PageHeader eyebrow={m.practice_page_eyebrow()} title={area.title} lede={area.summary} />
 

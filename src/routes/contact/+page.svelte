@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+	import { contactSchema } from '$lib/seo';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { page } from '$lib/content';
@@ -18,10 +20,7 @@
 	const a = firm.address;
 </script>
 
-<svelte:head>
-	<title>{m.nav_contact()} | {m.firm_name()}</title>
-	<meta name="description" content={p.description} />
-</svelte:head>
+<Seo title={p.title} description={p.description} schema={contactSchema()} />
 
 <PageHeader eyebrow={p.eyebrow} title={p.title} lede={p.lede}>
 	<div class="actions">

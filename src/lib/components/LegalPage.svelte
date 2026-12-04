@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from './Seo.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import type { Page } from '$lib/content';
 	import PageHeader from './PageHeader.svelte';
@@ -8,10 +9,7 @@
 	let { page }: { page: Page } = $props();
 </script>
 
-<svelte:head>
-	<title>{page.title} | {m.firm_name()}</title>
-	<meta name="description" content={page.description} />
-</svelte:head>
+<Seo title={page.title} description={page.description} />
 
 <PageHeader eyebrow={page.eyebrow} title={page.title} lede={page.lede} />
 

@@ -31,7 +31,14 @@ The consultation form needs these environment variables (see `.env.example`):
 | `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public; needed at build time) |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret key |
 
-Without them, review and dev builds still work: Turnstile uses Cloudflare's test keys and the email is printed to the dev server's console instead of sent. A production build without them shows the form but answers "please call or email us".
+Optional, for search and analytics:
+
+| Variable | What |
+| --- | --- |
+| `PUBLIC_SITE_URL` | The live address, used in canonical links, the sitemap and share previews. Default `https://thekatzlawgroup.com`; set it if the site lives at `www.` instead |
+| `PUBLIC_PLAUSIBLE_DOMAIN` | Turns on Plausible Analytics in production (e.g. `thekatzlawgroup.com`, as registered in Plausible). Never loads in review builds. In Plausible, add the custom-event goals `Contact form sent`, `Call click`, `Email click` and `Contact us click` |
+
+Without the form variables, review and dev builds still work: Turnstile uses Cloudflare's test keys and the email is printed to the dev server's console instead of sent. A production build without them shows the form but answers "please call or email us".
 
 ## Where things live
 
@@ -42,6 +49,10 @@ Without them, review and dev builds still work: Turnstile uses Cloudflare's test
 | `src/lib/site.ts` | Firm facts and proof numbers; `confirmed: false` placeholders never ship |
 | `content/{en,he}/` | Editable copy: `practice-areas/*.md` (card text, icon, homepage `order` per variant, full guide below the frontmatter), `attorneys/*.md`, `posts/*.md` (`status: "draft"` never ships), `pages/*.md` (About, Contact, Startups, legal), `testimonials.json` (`confirmed: false` never ships) |
 | `placeholder/index.html` | Single-file "new website on the way" page for the live domain until launch |
+| `src/lib/components/Seo.svelte`, `src/lib/seo.ts` | Per-page title, description, canonical, hreflang, share-preview tags and structured data (JSON-LD). Every page renders one `<Seo>` |
+| `src/routes/sitemap.xml/`, `src/routes/robots.txt/` | Generated at build time. Review builds block all crawlers and mark every page noindex |
+| `src/lib/analytics.ts` | Plausible custom events (contact clicks, form sent); no personal details |
+| `static/og-image.png`, `scripts/og-image.mjs` | Link-preview image; regenerate with `npm run og-image` after a brand change |
 | `src/lib/consultation.ts`, `src/routes/api/consultation/`, `src/lib/server/` | Consultation form: shared validation, the endpoint, rate limit, Turnstile check and email sending |
 | `src/lib/content.ts` | Reads `/content`; components never hard-code copy |
 | `src/lib/variants.ts` | Homepage practice-area variants A/B and which one is the default |

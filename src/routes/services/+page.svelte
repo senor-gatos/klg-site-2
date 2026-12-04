@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { practiceAreas } from '$lib/content';
@@ -10,10 +11,7 @@
 	const areas = practiceAreas(getLocale()).sort((a, b) => Number(!!b.highlight) - Number(!!a.highlight));
 </script>
 
-<svelte:head>
-	<title>{m.nav_services()} | {m.firm_name()}</title>
-	<meta name="description" content={m.services_lede()} />
-</svelte:head>
+<Seo title={m.nav_services()} description={m.services_lede()} />
 
 <PageHeader eyebrow={m.practice_eyebrow()} title={m.practice_title()} lede={m.services_lede()} />
 

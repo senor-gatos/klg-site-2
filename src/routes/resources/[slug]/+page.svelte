@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+	import { articleSchema } from '$lib/seo';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { pathFor } from '$lib/i18n';
@@ -15,11 +17,7 @@
 	);
 </script>
 
-<svelte:head>
-	<title>{post.title} | {m.firm_name()}</title>
-	<meta name="description" content={post.summary} />
-	{#if post.status === 'draft'}<meta name="robots" content="noindex" />{/if}
-</svelte:head>
+<Seo title={post.title} description={post.summary} type="article" published={post.date} noindex={post.status === 'draft'} schema={articleSchema(post, locale)} />
 
 <PageHeader eyebrow={post.topic} title={post.title} lede={post.summary}>
 	<p class="meta">

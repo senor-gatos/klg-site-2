@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+	import { attorneySchema } from '$lib/seo';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { pathFor } from '$lib/i18n';
@@ -10,10 +12,7 @@
 	const p = $derived(data.person);
 </script>
 
-<svelte:head>
-	<title>{p.name} | {m.firm_name()}</title>
-	<meta name="description" content="{p.name}, {p.role}. {p.note}" />
-</svelte:head>
+<Seo title={p.name} description="{p.name}, {p.role}. {p.note}" type="profile" schema={attorneySchema(p, getLocale())} />
 
 <PageHeader eyebrow={m.attorney_page_eyebrow()} title={p.name} lede={p.role} />
 

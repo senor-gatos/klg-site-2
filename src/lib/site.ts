@@ -106,5 +106,19 @@ export const nav = [
 export const turnstileSiteKey: string =
 	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (reviewMode ? '1x00000000000000000000AA' : '');
 
+/**
+ * The live site's address, for canonical links, the sitemap, share previews and
+ * structured data. No trailing slash. PUBLIC_SITE_URL overrides it (for example
+ * if the site moves to www, or for a staging domain).
+ */
+export const siteUrl: string = (import.meta.env.PUBLIC_SITE_URL || 'https://thekatzlawgroup.com').replace(/\/$/, '');
+
+/**
+ * Plausible Analytics (cookie-free, so no cookie banner). Off until
+ * PUBLIC_PLAUSIBLE_DOMAIN is set in Netlify's production build environment, and
+ * never on in review builds, so previews don't count as visits.
+ */
+export const plausibleDomain: string = reviewMode ? '' : import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+
 /** Where "Contact us" buttons go: the Contact page with the consultation form. */
 export const bookPath = '/contact';

@@ -1,19 +1,23 @@
 <script lang="ts">
 	import '../app.css';
 	import '../themes.css';
-	import { page } from '$app/state';
+	import { onMount } from 'svelte';
 	import { locales } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages';
 	import { pathFor } from '$lib/i18n';
+	import { trackContactClicks } from '$lib/analytics';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import MobileActionBar from '$lib/components/MobileActionBar.svelte';
 	import DesignOptions from '$lib/components/DesignOptions.svelte';
-	import { reviewMode } from '$lib/site';
+	import { reviewMode, plausibleDomain, bookPath } from '$lib/site';
 	import { themeBootScript } from '$lib/themes';
 	import { variantBootScript } from '$lib/variants';
 
 	let { children } = $props();
+
+	// Plausible custom events (no-ops when analytics is off).
+	onMount(() => (plausibleDomain ? trackContactClicks(locales.map((l) => pathFor(bookPath, l))) : undefined));
 </script>
 
 <svelte:head>
@@ -21,11 +25,11 @@
 		<!-- Review builds only: apply the chosen brand option before first paint. -->
 		{@html `<script>${themeBootScript};${variantBootScript}</script>`}
 	{/if}
-	<!-- Relative for now; the Seo component (phase 6) makes these absolute. -->
-	{#each locales as locale (locale)}
-		<link rel="alternate" hreflang={locale} href={pathFor(page.url.pathname, locale)} />
-	{/each}
-	<link rel="alternate" hreflang="x-default" href={pathFor(page.url.pathname, 'en')} />
+	{#if plausibleDomain}
+		<!-- Plausible Analytics: cookie-free visit counts (production only). -->
+		<script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+		{@html `<script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>`}
+	{/if}
 </svelte:head>
 
 <a class="skip-link" href="#main">{m.skip_to_content()}</a>

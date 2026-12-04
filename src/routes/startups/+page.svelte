@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { pathFor } from '$lib/i18n';
@@ -16,10 +17,7 @@
 	const routes = (p.routes ?? []).map((slug) => practiceArea(locale, slug)).filter((a): a is PracticeArea => !!a);
 </script>
 
-<svelte:head>
-	<title>{p.title} | {m.firm_name()}</title>
-	<meta name="description" content={p.description} />
-</svelte:head>
+<Seo title={p.title} description={p.description} />
 
 <PageHeader eyebrow={p.eyebrow} title={p.title} lede={p.lede}>
 	<div class="actions">
