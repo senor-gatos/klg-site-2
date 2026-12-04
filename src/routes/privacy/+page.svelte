@@ -1,6 +1,7 @@
 <script lang="ts">
-	import ComingSoon from '$lib/components/ComingSoon.svelte';
-	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import { page } from '$lib/content';
+	import LegalPage from '$lib/components/LegalPage.svelte';
 </script>
 
-<ComingSoon title={m.page_privacy()} />
+<LegalPage page={page(getLocale(), 'privacy')} />

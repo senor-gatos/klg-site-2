@@ -149,3 +149,25 @@ export function testimonials(locale: Locale): Testimonial[] {
 	const list = testimonialFiles[`/content/${locale}/testimonials.json`] ?? [];
 	return list.filter((t) => t.confirmed || reviewMode);
 }
+
+/* ---------- Pages (about, contact, startups, legal) ---------- */
+
+export type PageMeta = {
+	title: string;
+	eyebrow: string;
+	lede: string;
+	description: string;
+	/** Practice-area slugs to show as cards (startups page). */
+	routes?: string[];
+	/** Needs attorney review before launch; review builds show a notice. */
+	review?: boolean;
+};
+export type Page = PageMeta & { slug: string; Body: Component };
+
+const pageFiles = import.meta.glob<MdModule<PageMeta>>('/content/*/pages/*.md', { eager: true });
+
+export function page(locale: Locale, slug: string): Page {
+	const found = collect(pageFiles, locale).find((p) => p.slug === slug);
+	if (!found) throw new Error(`Missing content/${locale}/pages/${slug}.md`);
+	return found;
+}

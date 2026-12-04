@@ -33,6 +33,8 @@ export const firm = {
 	},
 	mapUrl:
 		'https://www.google.com/maps/search/?api=1&query=The+Katz+Law+Group+75+South+Broadway+White+Plains+NY+10601',
+	/** Founding year. Placeholder until the firm confirms (content-inventory gap #1). */
+	founded: { confirmed: false, year: 2004 },
 	/** Office hours. Placeholder until the firm confirms (content-inventory gap #7). */
 	hours: { confirmed: false, en: 'Mon–Fri, 9:00 am – 6:00 pm', he: 'א׳–ה׳, 9:00–18:00' },
 	/** Google Business profile. Placeholder until the firm sends the link (PLAN.md, To gather). */

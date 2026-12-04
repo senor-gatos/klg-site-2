@@ -25,6 +25,8 @@ These override anything below that disagrees with them. Add to this list as deci
 | 2026-12-04 | **Serif headings in every brand option.** The firm liked the Classic navy headline font, so Source Serif 4 (Frank Ruhl Libre in Hebrew) is used for headings and the firm name in all three options; the lime options change colors, logo and corners only. |
 | 2026-12-04 | **The A/B practice-area choice is a switch in the review panel**, not separate `/preview/a` and `/preview/b` routes. The panel's "Homepage practice areas" setting reorders the homepage cards; production shows only `defaultVariant` from `src/lib/variants.ts`. Each card's position per variant is the `order` field in its `content/*/practice-areas/*.md` file. |
 | 2026-12-04 | **Copy lives in `/content`** (Markdown with frontmatter for practice areas, attorneys and posts; JSON for testimonials), read through `src/lib/content.ts`. Posts with `status: "draft"` and testimonials with `confirmed: false` appear only in review builds. mdsvex 1.x is configured as a Vite plugin in `vite.config.ts`. |
+| 2026-12-04 | **Phase 5 pages:** About, Contact, Startups, Privacy and Disclaimer read their copy from `content/{en,he}/pages/*.md`; every practice area now has a full guide. Notes for the firm ("For review" boxes) appear only in review builds. Privacy and Disclaimer are drafts that the attorneys must approve. Old-URL redirects (`/e2`, `/l1`, `/zila`, `/ira`, `/immigration`) are set at the host at launch (see `content-inventory.md`). |
+| 2026-12-04 | **Temporary page for the live domain:** `placeholder/index.html` is a single self-contained file (logo inlined, no external requests) to upload while the new site is finished. |
 
 ## Goals
 

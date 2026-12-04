@@ -24,7 +24,8 @@ Node 22.12+ is required. 22.17+ is recommended: the Svelte CLI warns below it, a
 | `src/app.css` | Design tokens by role (heading, button, footer...) and base styles. Logical CSS properties only, so RTL works |
 | `src/themes.css`, `src/lib/themes.ts` | Brand options (classic navy, KLG lime light/bold) and which one is the default |
 | `src/lib/site.ts` | Firm facts and proof numbers; `confirmed: false` placeholders never ship |
-| `content/{en,he}/` | Editable copy: `practice-areas/*.md` (card text, icon, homepage `order` per variant, full guide below the frontmatter), `attorneys/*.md`, `posts/*.md` (`status: "draft"` never ships), `testimonials.json` (`confirmed: false` never ships) |
+| `content/{en,he}/` | Editable copy: `practice-areas/*.md` (card text, icon, homepage `order` per variant, full guide below the frontmatter), `attorneys/*.md`, `posts/*.md` (`status: "draft"` never ships), `pages/*.md` (About, Contact, Startups, legal), `testimonials.json` (`confirmed: false` never ships) |
+| `placeholder/index.html` | Single-file "new website on the way" page for the live domain until launch |
 | `src/lib/content.ts` | Reads `/content`; components never hard-code copy |
 | `src/lib/variants.ts` | Homepage practice-area variants A/B and which one is the default |
 | `messages/en.json`, `messages/he.json` | UI strings (Paraglide). Use them in components as `m.key()` |

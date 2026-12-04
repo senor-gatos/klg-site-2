@@ -28,7 +28,7 @@
 			<p>{m.practice_page_soon()}</p>
 			<div class="actions">
 				<a class="btn btn-primary" href={pathFor(bookPath, getLocale())}>{m.book_consultation()}</a>
-				<a class="btn btn-outline" href={firm.phone.href}>{m.call()}&nbsp;<bdi dir="ltr">{firm.phone.display}</bdi></a>
+				<a class="btn btn-outline" href={firm.phone.href}><span>{m.call()} <bdi dir="ltr">{firm.phone.display}</bdi></span></a>
 			</div>
 		</div>
 	{/if}
