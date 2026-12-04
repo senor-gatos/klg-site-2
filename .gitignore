@@ -13,3 +13,5 @@ vite.config.ts.timestamp-*
 # Paraglide
 src/lib/paraglide
 project.inlang/cache/
+# Third-party reference screenshots (see design-refs/README.md)
+design-refs/*.png
