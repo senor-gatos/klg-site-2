@@ -20,14 +20,16 @@
 	/* Color */
 	--color-bg: #ffffff;
 	--color-bg-warm: #faf9f6; /* warm off-white sections */
-	--color-bg-tint: #eef3ef; /* very light accent tint, hero option */
+	--color-bg-band: #f3efe8; /* tinted section panels (Elyon-style) */
+	--color-bg-tint: #eeeef4; /* very light accent tint */
 	--color-ink: #1c2430; /* body text and headings */
 	--color-ink-muted: #4a5566; /* secondary text, still 7:1 on white */
 	--color-line: #e4e2dc; /* hairlines, card borders */
-	--color-accent: #1f4d3a; /* deep green: buttons, links, CTA band */
-	--color-accent-hover: #173b2c;
+	--color-accent: #202046; /* brand navy from the KLG logo: buttons, links, CTA band, footer */
+	--color-accent-hover: #2e2e63;
 	--color-accent-contrast: #ffffff; /* text on accent */
-	--color-gold: #a8854f; /* proof numbers only, used sparingly */
+	--color-gold: #9a7440; /* proof numbers and small accents only; 4.0:1 on warm bg: large text only */
+	--color-on-dark-muted: #c9cbdc; /* secondary text on the navy footer */
 	--color-focus: #2f6fdb;
 
 	/* Type */
@@ -65,7 +67,9 @@
 	/* Shape */
 	--radius-sm: 6px;
 	--radius: 12px;
-	--radius-lg: 20px;
+	--radius-lg: 24px;
+	--radius-xl: 40px; /* large inset panels */
+	--radius-pill: 999px;
 	--shadow-card: 0 1px 2px rgb(28 36 48 / 0.04), 0 8px 24px rgb(28 36 48 / 0.06);
 
 	/* Motion */
@@ -162,6 +166,67 @@ select,
 textarea {
 	font: inherit;
 	color: inherit;
+}
+
+/* Buttons (pill-shaped, per design-refs) */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-block-size: 3.25rem; /* 52px: comfortable tap target */
+	padding-block: var(--space-3);
+	padding-inline: var(--space-6);
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 150ms,
+		color 150ms,
+		border-color 150ms;
+}
+.btn-primary {
+	background: var(--color-accent);
+	color: var(--color-accent-contrast);
+}
+.btn-primary:hover {
+	background: var(--color-accent-hover);
+	color: var(--color-accent-contrast);
+}
+.btn-outline {
+	border-color: currentColor;
+	color: var(--color-ink);
+	background: transparent;
+}
+.btn-outline:hover {
+	background: var(--color-ink);
+	border-color: var(--color-ink);
+	color: var(--color-bg);
+}
+.btn-sm {
+	min-block-size: 2.75rem; /* 44px */
+	padding-inline: var(--space-5);
+	font-size: var(--text-sm);
+}
+
+/* Small spaced label above section headings */
+.eyebrow {
+	font-family: var(--font-sans);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-ink-muted);
+}
+:lang(he) .eyebrow {
+	letter-spacing: 0.02em; /* Hebrew has no case and suffers from wide tracking */
+	font-size: 0.9375rem;
 }
 
 /* Utilities */

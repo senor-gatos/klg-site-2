@@ -1,49 +1,55 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
-	import { locales, getLocale } from '$lib/paraglide/runtime';
-	import { pathFor } from '$lib/i18n';
+	import { locales } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages';
+	import { pathFor } from '$lib/i18n';
+	import Header from '$lib/components/Header.svelte';
+	import Footer from '$lib/components/Footer.svelte';
+	import MobileActionBar from '$lib/components/MobileActionBar.svelte';
 
 	let { children } = $props();
-
-	const hrefFor = (locale: (typeof locales)[number]) => pathFor(page.url.pathname, locale);
 </script>
 
 <svelte:head>
+	<!-- Relative for now; the Seo component (phase 6) makes these absolute. -->
 	{#each locales as locale (locale)}
-		<link rel="alternate" hreflang={locale} href={hrefFor(locale)} />
+		<link rel="alternate" hreflang={locale} href={pathFor(page.url.pathname, locale)} />
 	{/each}
-	<link rel="alternate" hreflang="x-default" href={hrefFor('en')} />
+	<link rel="alternate" hreflang="x-default" href={pathFor(page.url.pathname, 'en')} />
 </svelte:head>
 
-<!-- Temporary shell. Phase 3 replaces this with Header, LanguageSwitch and Footer. -->
-<nav class="container lang" aria-label="Language">
-	{#each locales as locale (locale)}
-		<a
-			href={hrefFor(locale)}
-			hreflang={locale}
-			lang={locale}
-			aria-current={locale === getLocale() ? 'true' : undefined}
-		>
-			{m.language_name({}, { locale })}
-		</a>
-	{/each}
-</nav>
+<a class="skip-link" href="#main">{m.skip_to_content()}</a>
 
-{@render children()}
+<Header />
+<main id="main" tabindex="-1">
+	{@render children()}
+</main>
+<Footer />
+<MobileActionBar />
 
 <style>
-	.lang {
-		display: flex;
-		gap: var(--space-4);
-		justify-content: flex-end;
-		padding-block: var(--space-4);
-		font-size: var(--text-sm);
+	.skip-link {
+		position: absolute;
+		z-index: 100;
+		inset-block-start: var(--space-3);
+		inset-inline-start: var(--space-3);
+		padding: var(--space-3) var(--space-5);
+		background: var(--color-accent);
+		color: #fff;
+		border-radius: var(--radius-pill);
+		translate: 0 -200%;
 	}
-	.lang a[aria-current] {
-		font-weight: 600;
-		text-decoration: none;
-		color: var(--color-ink);
+	.skip-link:focus {
+		translate: none;
+	}
+	main:focus {
+		outline: none;
+	}
+	/* Room for the fixed mobile action bar so it never covers the footer. */
+	@media (max-width: 639px) {
+		:global(body) {
+			padding-block-end: calc(4.75rem + env(safe-area-inset-bottom));
+		}
 	}
 </style>

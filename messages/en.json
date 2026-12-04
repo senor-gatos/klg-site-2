@@ -1,6 +1,54 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"firm_name": "The Katz Law Group",
+	"language_name": "English",
+	"language_switch_label": "Language",
+	"skip_to_content": "Skip to main content",
+	"home_link": "The Katz Law Group, home page",
+
 	"book_consultation": "Book a consultation",
-	"language_name": "English"
+	"call": "Call",
+	"call_us": "Call us",
+
+	"nav_label": "Main",
+	"nav_services": "Services",
+	"nav_about": "About",
+	"nav_resources": "Resources",
+	"nav_contact": "Contact",
+	"menu_open": "Menu",
+	"menu_close": "Close menu",
+
+	"meta_home_title": "The Katz Law Group | U.S. Immigration Lawyers in White Plains, NY",
+	"meta_home_description": "Over 20 years of U.S. immigration law for families, founders and companies. Two experienced attorneys handle every case personally. English and Hebrew.",
+
+	"hero_eyebrow": "U.S. immigration law · White Plains, New York",
+	"hero_title": "Over 20 years guiding families and businesses through U.S. immigration.",
+	"hero_lede": "Two attorneys, decades of experience, and every case handled personally.",
+
+	"proof_heading": "Our experience in numbers",
+	"proof_years_immigration": "Years practicing immigration law",
+	"proof_years_law": "Years of legal experience",
+	"proof_countries": "Countries our clients come from",
+	"proof_languages": "Languages: English and Hebrew",
+	"proof_cases": "Cases handled",
+
+	"footer_tagline": "U.S. immigration law for families, founders and companies, handled personally by experienced attorneys.",
+	"footer_contact": "Contact",
+	"footer_directions": "Get directions",
+	"footer_hours": "Office hours",
+	"footer_explore": "Explore",
+	"footer_credentials": "Credentials",
+	"footer_admitted": "Our attorneys are admitted in New York, Connecticut and Israel.",
+	"footer_aila": "Zila Katz is a member of the American Immigration Lawyers Association (AILA).",
+	"footer_languages": "We speak English and Hebrew.",
+	"footer_notice_translation": "",
+	"footer_not_advice": "This site is general information, not legal advice. Contacting us does not create an attorney-client relationship.",
+	"footer_privacy": "Privacy policy",
+	"footer_disclaimer": "Disclaimer",
+	"footer_rights": "All rights reserved.",
+
+	"stub_eyebrow": "Coming soon",
+	"stub_body": "We're rebuilding this page. In the meantime, call us or book a consultation and we'll answer your questions directly.",
+	"page_privacy": "Privacy policy",
+	"page_disclaimer": "Disclaimer"
 }

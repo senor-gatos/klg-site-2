@@ -1,6 +1,54 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"firm_name": "The Katz Law Group",
-	"book_consultation": "לקביעת פגישת ייעוץ",
-	"language_name": "עברית"
+	"language_name": "עברית",
+	"language_switch_label": "שפה",
+	"skip_to_content": "דילוג לתוכן הראשי",
+	"home_link": "The Katz Law Group, דף הבית",
+
+	"book_consultation": "קביעת פגישת ייעוץ",
+	"call": "חייגו",
+	"call_us": "התקשרו אלינו",
+
+	"nav_label": "ראשי",
+	"nav_services": "תחומי עיסוק",
+	"nav_about": "אודות",
+	"nav_resources": "מידע ועדכונים",
+	"nav_contact": "יצירת קשר",
+	"menu_open": "תפריט",
+	"menu_close": "סגירת התפריט",
+
+	"meta_home_title": "The Katz Law Group | עורכי דין להגירה לארה״ב, ניו יורק",
+	"meta_home_description": "מעל 20 שנות ניסיון בדיני הגירה לארה״ב, למשפחות, ליזמים ולחברות. שני עורכי דין מנוסים מטפלים אישית בכל תיק. בעברית ובאנגלית.",
+
+	"hero_eyebrow": "דיני הגירה לארה״ב · ווייט פליינס, ניו יורק",
+	"hero_title": "מעל 20 שנה של ליווי משפחות וחברות בדרך להגירה לארצות הברית.",
+	"hero_lede": "שני עורכי דין, עשרות שנות ניסיון, וכל תיק מקבל טיפול אישי.",
+
+	"proof_heading": "הניסיון שלנו במספרים",
+	"proof_years_immigration": "שנות עיסוק בדיני הגירה",
+	"proof_years_law": "שנות ניסיון משפטי",
+	"proof_countries": "מדינות שמהן מגיעים לקוחותינו",
+	"proof_languages": "שפות: עברית ואנגלית",
+	"proof_cases": "תיקים שטיפלנו בהם",
+
+	"footer_tagline": "דיני הגירה לארה״ב למשפחות, ליזמים ולחברות, בטיפול אישי של עורכי דין מנוסים.",
+	"footer_contact": "יצירת קשר",
+	"footer_directions": "הוראות הגעה",
+	"footer_hours": "שעות פעילות",
+	"footer_explore": "ניווט",
+	"footer_credentials": "הסמכות וחברות",
+	"footer_admitted": "עורכי הדין שלנו מוסמכים בניו יורק, בקונטיקט ובישראל.",
+	"footer_aila": "זילה כ״ץ חברה באיגוד עורכי דין ההגירה האמריקאי (AILA).",
+	"footer_languages": "אנחנו מדברים עברית ואנגלית.",
+	"footer_notice_translation": "פרסום עורכי דין. תוצאות קודמות אינן מבטיחות תוצאה דומה.",
+	"footer_not_advice": "המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי. פנייה אלינו אינה יוצרת יחסי עורך דין–לקוח.",
+	"footer_privacy": "מדיניות פרטיות",
+	"footer_disclaimer": "הבהרה משפטית",
+	"footer_rights": "כל הזכויות שמורות.",
+
+	"stub_eyebrow": "בקרוב",
+	"stub_body": "אנחנו בונים את העמוד הזה מחדש. בינתיים אפשר להתקשר אלינו או לקבוע פגישת ייעוץ, ונענה על השאלות שלכם ישירות.",
+	"page_privacy": "מדיניות פרטיות",
+	"page_disclaimer": "הבהרה משפטית"
 }

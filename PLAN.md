@@ -16,7 +16,10 @@ These override anything below that disagrees with them. Add to this list as deci
 | 2026-12-04 | **Upgrade in place, no `/legacy` folder.** The old site is preserved at git tag `legacy-site`, and its copy lives in `content-inventory.md`. |
 | 2026-12-04 | **Drop Tailwind and Flowbite.** Use design tokens plus scoped CSS with logical properties (the plan already marks Tailwind optional, and logical properties make RTL simpler). |
 | 2026-12-04 | **SvelteKit 2, not 3.** Kit 3 was released but needs Node 22.17+ (the dev machine has 22.13). The plan specifies Kit 2. Revisit after launch. Stack: Kit 2.70, Svelte 5, Vite 8, TypeScript 6, Paraglide 3 (URL strategy), mdsvex, enhanced-img, adapter-static. |
-| 2026-12-04 | **Fonts and accent:** Source Serif 4 (headings) + Inter (body); Frank Ruhl Libre + Heebo for Hebrew; deep green accent `#1F4D3A`, gold `#A8854F` for proof numbers. All are tokens in `src/app.css`, so they're easy to swap. |
+| 2026-12-04 | **Fonts and accent:** Source Serif 4 (headings) + Inter (body); Frank Ruhl Libre + Heebo for Hebrew. ~~Deep green~~ **Accent is the brand navy from the KLG logo, `#202046`** (changed in phase 3 so the site matches the logo), with gold `#9A7440` for proof numbers. All are tokens in `src/app.css`. |
+| 2026-12-04 | **Logo in the header and footer** is a mark-only version of the existing logo (`klg-mark.svg`, the slogan script removed because it is illegible at small sizes) next to the firm name set in Source Serif. The original files are untouched. A logo refresh is still the firm's call. |
+| 2026-12-04 | **Placeholders never ship.** Any number or fact in `src/lib/site.ts` with `confirmed: false` shows with a dashed outline in `npm run dev` and is left out of production builds. |
+| 2026-12-04 | **Phones get a fixed bottom bar** with Call and Book a consultation (below 640px), to satisfy "one clear action, visible on every screen". |
 
 ## Goals
 
