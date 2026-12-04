@@ -94,8 +94,8 @@ export const visibleProof = proof.filter((p) => p.confirmed || showPlaceholders)
 export const nav = [
 	{ path: '/services', labelKey: 'nav_services' },
 	{ path: '/about', labelKey: 'nav_about' },
-	{ path: '/resources', labelKey: 'nav_resources' },
-	{ path: '/contact', labelKey: 'nav_contact' }
+	{ path: '/resources', labelKey: 'nav_resources' }
+	// No "Contact" item: the "Contact us" button next to the nav goes there.
 ] as const;
 
 /**

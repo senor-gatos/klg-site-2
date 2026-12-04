@@ -45,7 +45,7 @@
 				<Phone size={16} aria-hidden="true" />
 				<bdi dir="ltr">{firm.phone.display}</bdi>
 			</a>
-			<a class="btn btn-primary btn-sm book" href={pathFor(bookPath, locale)}>{m.book_consultation()}</a>
+			<a class="btn btn-primary btn-sm book" href={pathFor(bookPath, locale)} aria-current={isCurrent(bookPath) ? 'page' : undefined}>{m.book_consultation()}</a>
 			<button class="menu-btn" popovertarget="site-menu" aria-label={m.menu_open()}>
 				<Menu size={24} aria-hidden="true" />
 			</button>
@@ -72,7 +72,7 @@
 		</ul>
 	</nav>
 	<div class="container menu-foot">
-		<a class="btn btn-primary" href={pathFor(bookPath, locale)}>{m.book_consultation()}</a>
+		<a class="btn btn-primary" href={pathFor(bookPath, locale)} aria-current={isCurrent(bookPath) ? 'page' : undefined}>{m.book_consultation()}</a>
 		<a class="btn btn-outline" href={firm.phone.href}>
 			<Phone size={18} aria-hidden="true" />
 			<bdi dir="ltr">{firm.phone.display}</bdi>
