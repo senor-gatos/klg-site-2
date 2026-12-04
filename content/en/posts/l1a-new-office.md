@@ -21,4 +21,4 @@ The first approval is for **one year**. To extend it, the company must show that
 
 ## Planning ahead
 
-The one-year deadline comes quickly. We help companies plan hiring, revenue and paperwork from day one, so the first extension is ready when it is due. Book a consultation to talk through your expansion.
+The one-year deadline comes quickly. We help companies plan hiring, revenue and paperwork from day one, so the first extension is ready when it is due. Contact us to talk through your expansion.

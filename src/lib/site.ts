@@ -106,5 +106,5 @@ export const nav = [
 export const turnstileSiteKey: string =
 	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (reviewMode ? '1x00000000000000000000AA' : '');
 
-/** Where "Book a consultation" goes until the booking tool is chosen (phase 6). */
+/** Where "Contact us" buttons go: the Contact page with the consultation form. */
 export const bookPath = '/contact';

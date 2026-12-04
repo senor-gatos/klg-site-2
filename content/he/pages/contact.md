@@ -1,8 +1,8 @@
 ---
-title: "קביעת פגישת ייעוץ"
-eyebrow: "יצירת קשר"
+title: "צרו קשר"
+eyebrow: "אנחנו כאן לעזור"
 lede: "ספרו לנו על המצב שלכם. נסביר את האפשרויות ואת הצעדים הבאים, בטלפון, בווידאו או פנים אל פנים."
-description: "קבעו פגישת ייעוץ עם The Katz Law Group. טלפון (212) 537-6714, דוא״ל info@thekatzlawgroup.com, או בקרו אותנו ב-75 South Broadway, White Plains, NY."
+description: "צרו קשר עם The Katz Law Group. טלפון (212) 537-6714, דוא״ל info@thekatzlawgroup.com, או בקרו אותנו ב-75 South Broadway, White Plains, NY."
 ---
 ## מה קורה בפגישת ייעוץ
 

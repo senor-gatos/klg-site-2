@@ -1,8 +1,8 @@
 ---
-title: "Book a consultation"
-eyebrow: "Contact"
+title: "Contact us"
+eyebrow: "We're here to help"
 lede: "Tell us about your situation. We'll explain your options and the next steps, by phone, video or in person."
-description: "Book a consultation with The Katz Law Group. Call (212) 537-6714, email info@thekatzlawgroup.com, or visit us at 75 South Broadway, White Plains, NY."
+description: "Contact The Katz Law Group. Call (212) 537-6714, email info@thekatzlawgroup.com, or visit us at 75 South Broadway, White Plains, NY."
 ---
 ## What happens at a consultation
 

@@ -6,7 +6,7 @@
 	import Phone from '@lucide/svelte/icons/phone';
 </script>
 
-<!-- Phones only: keeps "Book a consultation" and "Call" one thumb away on every screen. -->
+<!-- Phones only: keeps "Contact us" and "Call" one thumb away on every screen. -->
 <div class="bar">
 	<a class="btn btn-outline call" href={firm.phone.href}>
 		<Phone size={18} aria-hidden="true" />

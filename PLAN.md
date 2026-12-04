@@ -29,6 +29,7 @@ These override anything below that disagrees with them. Add to this list as deci
 | 2026-12-04 | **Temporary page for the live domain:** `placeholder/index.html` is a single self-contained file (logo inlined, no external requests) to upload while the new site is finished. |
 | 2026-12-04 | **Hosting is Netlify; form email goes through Resend.** `adapter-netlify`: every page is still prerendered, and only `POST /api/consultation` runs as a function. Form fields: name, email, phone, preferred language, case type (optional), message. Spam defence: Cloudflare Turnstile (required in production), a hidden honeypot field, a minimum fill time, and a per-visitor limit of 5 messages an hour (kept in function memory, so best-effort). Nothing is stored. Netlify deploy previews and branch deploys use `build:review`; old-site redirects live in `netlify.toml`. |
 | 2026-12-04 | **Production bundles carry no review-only content.** A Vite plugin replaces draft posts with empty stubs and drops unconfirmed testimonials in `npm run build`, so they aren't even in the JavaScript. |
+| 2026-12-04 | **Main button says "Contact us" (Hebrew: "צרו קשר")**, not "Book a consultation", everywhere on the site. The consultation itself is still described on the Contact page. |
 
 ## Goals
 

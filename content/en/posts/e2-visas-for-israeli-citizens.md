@@ -26,4 +26,4 @@ Most Israeli applicants apply for the E-2 visa at the U.S. Embassy in Jerusalem 
 
 ## Talk to us first
 
-Every business is different, and the right structure and amount of investment depend on your plans. Book a consultation and we will look at your situation.
+Every business is different, and the right structure and amount of investment depend on your plans. Contact us and we will look at your situation.
