@@ -30,7 +30,6 @@
 	--color-proof: var(--black);
 	--proof-mark: var(--lime);
 	--proof-mark-display: block;
-	--proof-weight: 600;
 
 	--btn-bg: var(--black);
 	--btn-text: #ffffff;
@@ -40,7 +39,26 @@
 	--hero-bg: #f4f5f2;
 	--hero-glow: #e6f2c2;
 	--hero-watermark-opacity: 0.05;
-	--hero-leading: 1.04;
+
+	--card-border: #e2e4df;
+	--icon-bg: var(--black);
+	--icon-fg: var(--lime);
+	--highlight-bg: var(--black);
+	--highlight-text: #ffffff;
+	--highlight-muted: #b4b8bf;
+	--highlight-icon-bg: var(--lime);
+	--highlight-icon-fg: var(--black);
+	--step-bg: var(--black);
+	--step-text: var(--lime);
+	--quote-mark: var(--lime);
+
+	--cta-bg: var(--lime);
+	--cta-text: var(--black);
+	--cta-muted: #2c3409;
+	--cta-btn-bg: var(--black);
+	--cta-btn-text: #ffffff;
+	--cta-btn-hover-bg: #2a2e33;
+	--cta-btn-hover-text: #ffffff;
 
 	--footer-bg: var(--black);
 	--footer-text: #b4b8bf;
@@ -49,27 +67,13 @@
 	--footer-btn-bg: var(--lime);
 	--footer-btn-text: var(--black);
 
-	/* Saira's squared letters echo the badge lettering. */
-	--font-heading: 'Saira Variable', 'Inter Variable', system-ui, sans-serif;
-	--font-brand: 'Saira Variable', 'Inter Variable', system-ui, sans-serif;
-	--heading-weight: 600;
-	--heading-tracking: -0.01em;
-	--brand-weight: 700;
-	--brand-size: 1.0625rem;
-	--brand-tracking: 0.04em;
+	/* Headings and the firm name keep the classic serif in every theme. */
 	--brand-text-on-phones: none; /* the badge itself reads "The Katz Law Group" */
-	--brand-transform: uppercase;
 
 	/* Angular, like the logo. */
 	--radius-pill: 6px;
 	--radius-lg: 12px;
 	--radius-xl: 20px;
-}
-:root[data-theme='lime-light']:lang(he),
-:root[data-theme='lime-dark']:lang(he) {
-	--font-heading: 'Heebo Variable', Heebo, Arial, sans-serif;
-	--heading-weight: 700;
-	--heading-tracking: 0;
 }
 
 /* --- Lime dark: the hero becomes a black panel -------------------------- */

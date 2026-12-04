@@ -11,6 +11,7 @@
 	import DesignOptions from '$lib/components/DesignOptions.svelte';
 	import { reviewMode } from '$lib/site';
 	import { themeBootScript } from '$lib/themes';
+	import { variantBootScript } from '$lib/variants';
 
 	let { children } = $props();
 </script>
@@ -18,7 +19,7 @@
 <svelte:head>
 	{#if reviewMode}
 		<!-- Review builds only: apply the chosen brand option before first paint. -->
-		{@html `<script>${themeBootScript}</script>`}
+		{@html `<script>${themeBootScript};${variantBootScript}</script>`}
 	{/if}
 	<!-- Relative for now; the Seo component (phase 6) makes these absolute. -->
 	{#each locales as locale (locale)}

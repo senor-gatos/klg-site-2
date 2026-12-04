@@ -1,0 +1,20 @@
+[
+	{
+		"name": "Sample client A.",
+		"caseType": "E-2 investor visa",
+		"quote": "Placeholder testimonial. Replace with a real client quote that the firm has written permission to use.",
+		"confirmed": false
+	},
+	{
+		"name": "Sample client B.",
+		"caseType": "L-1A new office",
+		"quote": "Placeholder testimonial. Keep it short: one or two sentences about what the client needed and how it felt to work with the firm.",
+		"confirmed": false
+	},
+	{
+		"name": "Sample client C.",
+		"caseType": "O-1 extraordinary ability",
+		"quote": "Placeholder testimonial. First name and last initial only, plus the case type, with the client's written permission.",
+		"confirmed": false
+	}
+]

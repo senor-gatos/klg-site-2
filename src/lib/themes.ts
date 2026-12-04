@@ -16,13 +16,13 @@ export const themes = [
 	{
 		id: 'lime-light',
 		label: 'KLG lime, light',
-		note: 'New badge logo. Black and lime on light backgrounds: modern.',
+		note: 'New badge logo. Black and lime on light backgrounds, serif headings.',
 		swatches: ['#0e1012', '#9ac90b', '#f4f5f2']
 	},
 	{
 		id: 'lime-dark',
 		label: 'KLG lime, bold',
-		note: 'New badge logo with a dark hero: the most distinctive.',
+		note: 'New badge logo with a dark hero and serif headings: the boldest.',
 		swatches: ['#0e1012', '#9ac90b', '#ffffff']
 	}
 ] as const;

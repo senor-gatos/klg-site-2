@@ -35,6 +35,8 @@ export const firm = {
 		'https://www.google.com/maps/search/?api=1&query=The+Katz+Law+Group+75+South+Broadway+White+Plains+NY+10601',
 	/** Office hours. Placeholder until the firm confirms (content-inventory gap #7). */
 	hours: { confirmed: false, en: 'Mon–Fri, 9:00 am – 6:00 pm', he: 'א׳–ה׳, 9:00–18:00' },
+	/** Google Business profile. Placeholder until the firm sends the link (PLAN.md, To gather). */
+	google: { confirmed: false, reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Katz+Law+Group+White+Plains' },
 	memberships: ['AILA'] as const, // Zila Katz: American Immigration Lawyers Association
 	admissions: ['New York', 'Connecticut', 'Israel'] as const
 } as const;

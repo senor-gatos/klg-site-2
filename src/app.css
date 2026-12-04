@@ -9,13 +9,11 @@
  */
 
 /* Fonts. @font-face files only download when a glyph actually uses them, so
- * fonts a page doesn't name (Hebrew families on English pages, Saira outside
- * the lime themes) cost nothing. */
+ * fonts a page doesn't name (Hebrew families on English pages) cost nothing. */
 @import '@fontsource-variable/source-serif-4/opsz.css';
 @import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource-variable/frank-ruhl-libre/wght.css';
 @import '@fontsource-variable/heebo/wght.css';
-@import '@fontsource-variable/saira/wght.css';
 
 /*
  * Tokens are named by role (heading, button, footer), not by colour, so a
@@ -63,6 +61,31 @@
 	--hero-btn-hover-bg: var(--btn-hover-bg);
 	--hero-btn-hover-text: var(--btn-hover-text);
 	--hero-focus: var(--color-focus);
+
+	/* Cards and section panels */
+	--card-bg: #ffffff;
+	--card-border: #e8e6e0;
+	--card-shadow: 0 4px 20px rgb(28 36 48 / 0.04);
+	--band-bg: var(--color-bg-band); /* tinted inset panels */
+	--icon-bg: #eeeef4;
+	--icon-fg: #202046;
+	--highlight-bg: #202046; /* the featured "For startups" card */
+	--highlight-text: #ffffff;
+	--highlight-muted: #c9cbdc;
+	--highlight-icon-bg: rgb(255 255 255 / 0.12);
+	--highlight-icon-fg: #ffffff;
+	--step-bg: #202046; /* numbered circles in "How it works" */
+	--step-text: #ffffff;
+	--quote-mark: #9a7440;
+
+	/* Closing call-to-action band */
+	--cta-bg: #202046;
+	--cta-text: #ffffff;
+	--cta-muted: #c9cbdc;
+	--cta-btn-bg: #ffffff;
+	--cta-btn-text: #202046;
+	--cta-btn-hover-bg: #faf9f6;
+	--cta-btn-hover-text: #202046;
 
 	/* Footer */
 	--footer-bg: #202046;

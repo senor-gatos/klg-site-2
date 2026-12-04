@@ -1,27 +1,29 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { themes, defaultTheme, themeStorageKey, type ThemeId } from '$lib/themes';
+	import { variants, defaultVariant, variantStorageKey, type VariantId } from '$lib/variants';
 	import Palette from '@lucide/svelte/icons/palette';
 
 	// Review-only tool for the firm, so it's always English and left-to-right.
-	let current: ThemeId = $state(defaultTheme);
+	let theme: ThemeId = $state(defaultTheme);
+	let variant: VariantId = $state(defaultVariant);
 
 	onMount(() => {
-		const t = document.documentElement.dataset.theme as ThemeId | undefined;
-		if (t && themes.some((x) => x.id === t)) current = t;
+		const root = document.documentElement.dataset;
+		if (themes.some((x) => x.id === root.theme)) theme = root.theme as ThemeId;
+		if (variants.some((x) => x.id === root.variant)) variant = root.variant as VariantId;
 	});
 
-	function choose(id: ThemeId) {
-		current = id;
-		document.documentElement.dataset.theme = id;
+	/** Apply a choice to <html data-*>, remember it, and put it in the address bar for sharing. */
+	function apply(attr: 'theme' | 'variant', key: string, id: string) {
+		document.documentElement.dataset[attr] = id;
 		try {
-			localStorage.setItem(themeStorageKey, id);
+			localStorage.setItem(key, id);
 		} catch {
 			/* private mode: still works for this page */
 		}
-		// Keep the choice in the address bar so the link can be shared.
 		const url = new URL(location.href);
-		url.searchParams.set('theme', id);
+		url.searchParams.set(attr, id);
 		history.replaceState(history.state, '', url);
 	}
 </script>
@@ -36,8 +38,14 @@
 		<fieldset>
 			<legend>Brand option <span>(review only, not on the live site)</span></legend>
 			{#each themes as t (t.id)}
-				<label class:active={current === t.id}>
-					<input type="radio" name="theme" value={t.id} checked={current === t.id} onchange={() => choose(t.id)} />
+				<label class:active={theme === t.id}>
+					<input
+						type="radio"
+						name="theme"
+						value={t.id}
+						checked={theme === t.id}
+						onchange={() => apply('theme', themeStorageKey, (theme = t.id))}
+					/>
 					<span class="swatches" aria-hidden="true">
 						{#each t.swatches as c (c)}<i style:background={c}></i>{/each}
 					</span>
@@ -48,7 +56,26 @@
 				</label>
 			{/each}
 		</fieldset>
-		<p class="hint">Your choice is saved in this browser and in the page address, so you can share a link to it.</p>
+
+		<fieldset class="variants">
+			<legend>Homepage practice areas</legend>
+			{#each variants as v (v.id)}
+				<label class:active={variant === v.id}>
+					<input
+						type="radio"
+						name="variant"
+						value={v.id}
+						checked={variant === v.id}
+						onchange={() => apply('variant', variantStorageKey, (variant = v.id))}
+					/>
+					<span class="text">
+						<strong>{v.label}</strong>
+						<small>{v.note}</small>
+					</span>
+				</label>
+			{/each}
+		</fieldset>
+		<p class="hint">Your choices are saved in this browser and in the page address, so you can share a link.</p>
 	</div>
 </div>
 
@@ -81,6 +108,8 @@
 		inset-inline: auto 1rem;
 		margin: 0;
 		inline-size: min(22rem, calc(100vw - 2rem));
+		max-block-size: calc(100dvh - 6rem);
+		overflow-y: auto;
 		padding: 1rem;
 		border: 1px solid #e5e7eb;
 		border-radius: 14px;
@@ -102,6 +131,12 @@
 	legend span {
 		font-weight: 400;
 		color: #6b7280;
+	}
+	.variants {
+		margin-block-start: 1rem;
+	}
+	.variants label {
+		grid-template-columns: auto 1fr;
 	}
 	label {
 		display: grid;

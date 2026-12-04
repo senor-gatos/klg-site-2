@@ -1,6 +1,17 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import { attorneys, homepagePracticeAreas, testimonials, posts } from '$lib/content';
 	import Hero from '$lib/components/Hero.svelte';
+	import Attorneys from '$lib/components/Attorneys.svelte';
+	import PracticeAreas from '$lib/components/PracticeAreas.svelte';
+	import ValueColumns from '$lib/components/ValueColumns.svelte';
+	import ProcessSteps from '$lib/components/ProcessSteps.svelte';
+	import ClientStories from '$lib/components/ClientStories.svelte';
+	import Updates from '$lib/components/Updates.svelte';
+	import CtaBand from '$lib/components/CtaBand.svelte';
+
+	const locale = getLocale();
 </script>
 
 <svelte:head>
@@ -8,5 +19,12 @@
 	<meta name="description" content={m.meta_home_description()} />
 </svelte:head>
 
+<!-- Section order: PLAN.md, Page structure > Homepage (header and footer are in the layout). -->
 <Hero />
-<!-- Sections 3–9 (attorneys, practice areas, ...) arrive in phase 4. -->
+<Attorneys attorneys={attorneys(locale)} />
+<PracticeAreas areas={homepagePracticeAreas(locale)} />
+<ValueColumns />
+<ProcessSteps />
+<ClientStories testimonials={testimonials(locale)} />
+<Updates posts={posts(locale)} />
+<CtaBand />
