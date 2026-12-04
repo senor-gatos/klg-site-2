@@ -10,7 +10,8 @@ Start every work session by reading [PLAN.md](PLAN.md). Its **Decisions log** ov
 npm install
 npm run dev       # local dev server
 npm run check     # type check
-npm run build     # static site in ./build (fails on any broken internal link)
+npm run build     # production static site in ./build (fails on any broken internal link)
+npm run build:review  # same, plus the Design options panel and outlined placeholders, for preview deploys
 npm run preview   # serve the build
 ```
 
@@ -20,7 +21,9 @@ Node 22.12+ is required. 22.17+ is recommended: the Svelte CLI warns below it, a
 
 | Path | What |
 | --- | --- |
-| `src/app.css` | Design tokens (colors, fonts, spacing) and base styles. Logical CSS properties only, so RTL works |
+| `src/app.css` | Design tokens by role (heading, button, footer...) and base styles. Logical CSS properties only, so RTL works |
+| `src/themes.css`, `src/lib/themes.ts` | Brand options (classic navy, KLG lime light/bold) and which one is the default |
+| `src/lib/site.ts` | Firm facts and proof numbers; `confirmed: false` placeholders never ship |
 | `messages/en.json`, `messages/he.json` | UI strings (Paraglide). Use them in components as `m.key()` |
 | `src/lib/i18n.ts` | `pathFor(path, locale)`: the link to the same page in another language |
 | `project.inlang/settings.json` | Locale list. Spanish is parked; add `"es"` here and `messages/es.json` to enable it |

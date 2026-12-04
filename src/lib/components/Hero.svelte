@@ -7,11 +7,16 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Phone from '@lucide/svelte/icons/phone';
 	import mark from '$lib/images/klg-mark.svg';
+	import badge from '$lib/images/brand-lime/klg-badge.webp';
+	import badgeOnDark from '$lib/images/brand-lime/klg-badge-on-dark.webp';
 </script>
 
 <!-- Full-width, text-led hero (PLAN.md, "New hero"). No side photo. -->
 <section class="hero" aria-labelledby="hero-title">
-	<img class="watermark" src={mark} alt="" aria-hidden="true" width="1500" height="1522" />
+	<!-- One watermark per brand option; only the visible one downloads (see Logo.svelte). -->
+	<img class="watermark brand-classic" src={mark} alt="" aria-hidden="true" width="1500" height="1522" loading="lazy" />
+	<img class="watermark badge brand-lime-light" src={badge} alt="" aria-hidden="true" width="472" height="440" loading="lazy" />
+	<img class="watermark badge brand-lime-dark" src={badgeOnDark} alt="" aria-hidden="true" width="472" height="440" loading="lazy" />
 
 	<div class="container inner">
 		<p class="eyebrow rise" style:--i="0">{m.hero_eyebrow()}</p>
@@ -38,18 +43,34 @@
 
 <style>
 	.hero {
+		/* Inside the hero, the general tokens take the hero's values, so the
+		   proof strip and links adapt when a theme gives the hero a dark background. */
+		--color-ink: var(--hero-ink);
+		--color-ink-muted: var(--hero-muted);
+		--color-line: var(--hero-line);
+		--color-heading: var(--hero-heading);
+		--color-link: var(--hero-ink);
+		--color-link-hover: var(--hero-heading);
+		--color-proof: var(--hero-proof);
+		--color-focus: var(--hero-focus);
+		--btn-bg: var(--hero-btn-bg);
+		--btn-text: var(--hero-btn-text);
+		--btn-hover-bg: var(--hero-btn-hover-bg);
+		--btn-hover-text: var(--hero-btn-hover-text);
+
 		position: relative;
 		overflow: hidden;
 		isolation: isolate;
+		color: var(--color-ink);
 		background:
-			radial-gradient(60rem 30rem at 100% 0%, var(--color-bg-tint), transparent 70%),
-			var(--color-bg-warm);
+			radial-gradient(60rem 30rem at 100% 0%, var(--hero-glow), transparent 70%),
+			var(--hero-bg);
 		border-block-end: 1px solid var(--color-line);
 	}
 	:global([dir='rtl']) .hero {
 		background:
-			radial-gradient(60rem 30rem at 0% 0%, var(--color-bg-tint), transparent 70%),
-			var(--color-bg-warm);
+			radial-gradient(60rem 30rem at 0% 0%, var(--hero-glow), transparent 70%),
+			var(--hero-bg);
 	}
 
 	/* The firm's brush-circle mark, very faint, bleeding off the far edge. Not mirrored. */
@@ -60,9 +81,14 @@
 		inset-inline-end: -8rem;
 		inline-size: min(46rem, 60vw);
 		translate: 0 -55%;
-		opacity: 0.045;
+		opacity: var(--hero-watermark-opacity);
 		pointer-events: none;
 		user-select: none;
+	}
+
+	.watermark.badge {
+		inline-size: min(34rem, 48vw);
+		inset-inline-end: -4rem;
 	}
 
 	.inner {
@@ -74,13 +100,12 @@
 	h1 {
 		max-inline-size: 19ch;
 		font-size: var(--text-display);
-		font-weight: 400;
-		letter-spacing: -0.015em;
-		line-height: 1.08;
-		color: var(--color-accent);
+		font-weight: var(--heading-weight);
+		letter-spacing: var(--heading-tracking);
+		line-height: var(--hero-leading, 1.08);
+		color: var(--color-heading);
 	}
 	:global(:lang(he)) h1 {
-		letter-spacing: 0;
 		line-height: 1.15;
 		max-inline-size: 17ch;
 	}
@@ -110,7 +135,7 @@
 		text-decoration-thickness: 1px;
 	}
 	.call:hover {
-		color: var(--color-accent);
+		color: var(--color-link-hover);
 		text-decoration-color: currentColor;
 	}
 

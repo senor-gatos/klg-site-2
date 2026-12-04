@@ -17,7 +17,7 @@
 <footer class="site-footer">
 	<div class="container grid">
 		<div class="brand-col">
-			<Logo variant="white" />
+			<Logo onDark />
 			<p class="tagline">{m.footer_tagline()}</p>
 			<a class="btn btn-light" href={pathFor(bookPath, locale)}>{m.book_consultation()}</a>
 		</div>
@@ -94,21 +94,21 @@
 	.site-footer {
 		margin-block-start: var(--space-section);
 		padding-block: var(--space-8) var(--space-6);
-		background: var(--color-accent);
-		color: var(--color-on-dark-muted);
+		background: var(--footer-bg);
+		color: var(--footer-text);
 		border-start-start-radius: var(--radius-xl);
 		border-start-end-radius: var(--radius-xl);
 		font-size: var(--text-sm);
 	}
 	.site-footer a {
-		color: #fff;
-		text-decoration-color: rgb(255 255 255 / 0.35);
+		color: var(--footer-strong);
+		text-decoration-color: var(--footer-line);
 	}
 	.site-footer a:hover {
-		text-decoration-color: #fff;
+		text-decoration-color: currentColor;
 	}
 	.site-footer :focus-visible {
-		outline-color: #fff;
+		outline-color: var(--footer-strong);
 	}
 
 	.grid {
@@ -119,7 +119,7 @@
 	h2 {
 		margin-block-end: var(--space-4);
 		font-size: var(--text-lg);
-		color: #fff;
+		color: var(--footer-strong);
 	}
 	ul {
 		margin: 0;
@@ -139,12 +139,12 @@
 		line-height: 1.55;
 	}
 	.btn-light {
-		background: #fff;
-		color: var(--color-accent) !important;
+		background: var(--footer-btn-bg);
+		color: var(--footer-btn-text) !important;
 		text-decoration: none;
 	}
 	.btn-light:hover {
-		background: var(--color-bg-warm);
+		filter: brightness(0.94);
 	}
 
 	.contact {
@@ -159,7 +159,7 @@
 	.contact :global(svg) {
 		flex: none;
 		margin-block-start: 0.2em;
-		color: var(--color-on-dark-muted);
+		color: var(--footer-text);
 	}
 	address {
 		font-style: normal;
@@ -183,12 +183,12 @@
 		gap: var(--space-3);
 		margin-block-start: var(--space-8);
 		padding-block-start: var(--space-5);
-		border-block-start: 1px solid rgb(255 255 255 / 0.15);
+		border-block-start: 1px solid var(--footer-line);
 		font-size: 0.8125rem;
 		line-height: 1.6;
 	}
 	.legal strong {
-		color: #fff;
+		color: var(--footer-strong);
 		font-weight: 600;
 	}
 	.legal-bottom {

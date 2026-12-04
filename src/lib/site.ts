@@ -2,15 +2,22 @@
  * Firm facts and homepage numbers: the one place to edit them.
  *
  * `confirmed: false` marks a placeholder that the firm has not verified yet.
- * In `npm run dev` placeholders show with a dashed outline so they're easy to
- * spot. In a production build (`npm run build`) they are left out entirely,
+ * In review mode (dev, or `npm run build:review`) placeholders show with a dashed
+ * outline. In the production build (`npm run build`) they are left out entirely,
  * so an unverified claim can't go live by accident (PLAN.md, Compliance).
  *
  * Text that differs by language lives in messages/en.json and messages/he.json,
  * keyed by the `labelKey` / `noteKey` names below.
  */
 
-export const showPlaceholders = import.meta.env.DEV;
+/**
+ * Review mode: `npm run dev`, or a preview deploy built with `npm run build:review`.
+ * Shows placeholders (outlined) and the Design options panel. Never on for the
+ * real production build (`npm run build`).
+ */
+export const reviewMode = import.meta.env.DEV || import.meta.env.MODE === 'review';
+
+export const showPlaceholders = reviewMode;
 
 export const firm = {
 	name: 'The Katz Law Group, P.C.',

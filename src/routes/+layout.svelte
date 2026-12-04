@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import '../themes.css';
 	import { page } from '$app/state';
 	import { locales } from '$lib/paraglide/runtime';
 	import { m } from '$lib/paraglide/messages';
@@ -7,11 +8,18 @@
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import MobileActionBar from '$lib/components/MobileActionBar.svelte';
+	import DesignOptions from '$lib/components/DesignOptions.svelte';
+	import { reviewMode } from '$lib/site';
+	import { themeBootScript } from '$lib/themes';
 
 	let { children } = $props();
 </script>
 
 <svelte:head>
+	{#if reviewMode}
+		<!-- Review builds only: apply the chosen brand option before first paint. -->
+		{@html `<script>${themeBootScript}</script>`}
+	{/if}
 	<!-- Relative for now; the Seo component (phase 6) makes these absolute. -->
 	{#each locales as locale (locale)}
 		<link rel="alternate" hreflang={locale} href={pathFor(page.url.pathname, locale)} />
@@ -27,6 +35,7 @@
 </main>
 <Footer />
 <MobileActionBar />
+{#if reviewMode}<DesignOptions />{/if}
 
 <style>
 	.skip-link {
@@ -35,8 +44,8 @@
 		inset-block-start: var(--space-3);
 		inset-inline-start: var(--space-3);
 		padding: var(--space-3) var(--space-5);
-		background: var(--color-accent);
-		color: #fff;
+		background: var(--btn-bg);
+		color: var(--btn-text);
 		border-radius: var(--radius-pill);
 		translate: 0 -200%;
 	}

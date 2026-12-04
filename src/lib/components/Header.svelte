@@ -119,11 +119,11 @@
 		border-radius: var(--radius-sm);
 	}
 	.primary a:hover {
-		color: var(--color-accent);
+		color: var(--color-link-hover);
 	}
 	.primary a[aria-current='page'] {
-		color: var(--color-accent);
-		box-shadow: inset 0 -2px 0 var(--color-gold);
+		color: var(--color-link-hover);
+		box-shadow: inset 0 -3px 0 var(--color-current);
 		border-radius: 0;
 	}
 
@@ -144,7 +144,7 @@
 		white-space: nowrap;
 	}
 	.phone:hover {
-		color: var(--color-accent);
+		color: var(--color-link-hover);
 	}
 
 	.menu-btn {
@@ -221,13 +221,13 @@
 		display: block;
 		padding-block: var(--space-4);
 		border-block-end: 1px solid var(--color-line);
-		font-family: var(--font-serif);
+		font-family: var(--font-heading);
 		font-size: var(--text-2xl);
 		color: var(--color-ink);
 		text-decoration: none;
 	}
 	.menu-links a[aria-current='page'] {
-		color: var(--color-accent);
+		color: var(--color-link-hover);
 	}
 	.menu-foot {
 		display: grid;

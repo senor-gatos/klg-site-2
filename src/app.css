@@ -9,32 +9,75 @@
  */
 
 /* Fonts. @font-face files only download when a glyph actually uses them, so
- * the Hebrew families cost nothing on English pages (they are never named
- * in the English font stacks). */
+ * fonts a page doesn't name (Hebrew families on English pages, Saira outside
+ * the lime themes) cost nothing. */
 @import '@fontsource-variable/source-serif-4/opsz.css';
 @import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource-variable/frank-ruhl-libre/wght.css';
 @import '@fontsource-variable/heebo/wght.css';
+@import '@fontsource-variable/saira/wght.css';
 
+/*
+ * Tokens are named by role (heading, button, footer), not by colour, so a
+ * theme overrides a short list and every component follows. Themes live in
+ * src/themes.css; this block is the default ("classic").
+ */
 :root {
-	/* Color */
+	/* Surfaces and text */
 	--color-bg: #ffffff;
 	--color-bg-warm: #faf9f6; /* warm off-white sections */
 	--color-bg-band: #f3efe8; /* tinted section panels (Elyon-style) */
 	--color-bg-tint: #eeeef4; /* very light accent tint */
-	--color-ink: #1c2430; /* body text and headings */
-	--color-ink-muted: #4a5566; /* secondary text, still 7:1 on white */
+	--color-ink: #1c2430; /* body text */
+	--color-ink-muted: #4a5566; /* secondary text, 7:1 on white */
 	--color-line: #e4e2dc; /* hairlines, card borders */
-	--color-accent: #202046; /* brand navy from the KLG logo: buttons, links, CTA band, footer */
-	--color-accent-hover: #2e2e63;
-	--color-accent-contrast: #ffffff; /* text on accent */
-	--color-gold: #9a7440; /* proof numbers and small accents only; 4.0:1 on warm bg: large text only */
-	--color-on-dark-muted: #c9cbdc; /* secondary text on the navy footer */
 	--color-focus: #2f6fdb;
 
+	/* Brand roles */
+	--color-heading: #202046; /* brand navy from the KLG logo */
+	--color-link: #202046;
+	--color-link-hover: #2e2e63;
+	--color-link-underline: currentColor;
+	--color-current: #9a7440; /* active nav underline */
+	--color-proof: #9a7440; /* proof numbers; 4.0:1 on warm bg, large text only */
+	--proof-mark: transparent; /* small bar above each proof number */
+	--proof-mark-display: none;
+
+	/* Buttons */
+	--btn-bg: #202046;
+	--btn-text: #ffffff;
+	--btn-hover-bg: #2e2e63;
+	--btn-hover-text: #ffffff;
+
+	/* Hero (Hero.svelte maps these onto the general tokens inside the hero) */
+	--hero-bg: #faf9f6;
+	--hero-glow: #eeeef4;
+	--hero-heading: var(--color-heading);
+	--hero-ink: var(--color-ink);
+	--hero-muted: var(--color-ink-muted);
+	--hero-line: var(--color-line);
+	--hero-watermark-opacity: 0.045;
+	--hero-proof: var(--color-proof);
+	--hero-btn-bg: var(--btn-bg);
+	--hero-btn-text: var(--btn-text);
+	--hero-btn-hover-bg: var(--btn-hover-bg);
+	--hero-btn-hover-text: var(--btn-hover-text);
+	--hero-focus: var(--color-focus);
+
+	/* Footer */
+	--footer-bg: #202046;
+	--footer-text: #c9cbdc;
+	--footer-strong: #ffffff;
+	--footer-line: rgb(255 255 255 / 0.15);
+	--footer-btn-bg: #ffffff;
+	--footer-btn-text: #202046;
+
 	/* Type */
-	--font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+	--font-heading: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
 	--font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-brand: 'Source Serif 4 Variable', Georgia, serif; /* firm name next to the logo */
+	--heading-weight: 400;
+	--heading-tracking: -0.015em;
 
 	--text-sm: 0.9375rem; /* 15px */
 	--text-base: 1.125rem; /* 18px body */
@@ -77,10 +120,11 @@
 	--duration: 600ms;
 }
 
-/* Hebrew: different font families, slightly larger body for legibility. */
+/* Hebrew: Latin fonts have no Hebrew letters. */
 :root:lang(he) {
-	--font-serif: 'Frank Ruhl Libre Variable', 'Frank Ruhl Libre', 'David', serif;
+	--font-heading: 'Frank Ruhl Libre Variable', 'Frank Ruhl Libre', 'David', serif;
 	--font-sans: 'Heebo Variable', Heebo, 'Arial Hebrew', Arial, sans-serif;
+	--heading-tracking: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,8 +170,8 @@ h2,
 h3,
 h4 {
 	margin: 0;
-	font-family: var(--font-serif);
-	font-weight: 500;
+	font-family: var(--font-heading);
+	font-weight: var(--heading-weight);
 	line-height: var(--leading-tight);
 	text-wrap: balance;
 }
@@ -146,12 +190,13 @@ svg {
 }
 
 a {
-	color: var(--color-accent);
+	color: var(--color-link);
+	text-decoration-color: var(--color-link-underline);
 	text-underline-offset: 0.2em;
 }
 
 a:hover {
-	color: var(--color-accent-hover);
+	color: var(--color-link-hover);
 }
 
 :focus-visible {
@@ -192,12 +237,12 @@ textarea {
 		border-color 150ms;
 }
 .btn-primary {
-	background: var(--color-accent);
-	color: var(--color-accent-contrast);
+	background: var(--btn-bg);
+	color: var(--btn-text);
 }
 .btn-primary:hover {
-	background: var(--color-accent-hover);
-	color: var(--color-accent-contrast);
+	background: var(--btn-hover-bg);
+	color: var(--btn-hover-text);
 }
 .btn-outline {
 	border-color: currentColor;

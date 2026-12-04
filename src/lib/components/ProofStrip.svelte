@@ -44,6 +44,17 @@
 		border-inline-start: 0;
 		padding-inline-start: 0;
 	}
+	/* Optional short bar above each number (lime themes). */
+	.item::before {
+		content: '';
+		display: var(--proof-mark-display, none);
+		order: 0;
+		inline-size: 2.25rem;
+		block-size: 4px;
+		margin-block-end: var(--space-2);
+		background: var(--proof-mark);
+		border-radius: 2px;
+	}
 	dt {
 		order: 2;
 		max-inline-size: 16rem;
@@ -56,11 +67,11 @@
 		margin: 0;
 		display: flex;
 		align-items: baseline;
-		font-family: var(--font-serif);
+		font-family: var(--font-heading);
 		font-size: var(--text-3xl);
-		font-weight: 400;
+		font-weight: var(--proof-weight, 400);
 		line-height: 1;
-		color: var(--color-gold);
+		color: var(--color-proof);
 		font-variant-numeric: lining-nums tabular-nums;
 	}
 	/* "20+" reads left to right in both languages; its position follows the page. */

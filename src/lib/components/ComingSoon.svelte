@@ -32,7 +32,7 @@
 	}
 	h1 {
 		font-size: var(--text-3xl);
-		color: var(--color-accent);
+		color: var(--color-heading);
 	}
 	.body {
 		max-inline-size: var(--prose-max);

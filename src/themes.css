@@ -1,0 +1,105 @@
+/*
+ * Brand options for the firm to choose from (PLAN.md decisions log).
+ * The default ("classic") lives in app.css :root. Each theme below overrides
+ * role tokens only. Pick one: set `defaultTheme` in src/lib/themes.ts.
+ *
+ *   classic     current circle logo, navy, serif headings
+ *   lime-light  new KLG badge, black + lime on light backgrounds
+ *   lime-dark   new KLG badge, dark hero with lime accents
+ */
+
+/* --- Shared by both lime themes ---------------------------------------- */
+:root[data-theme='lime-light'],
+:root[data-theme='lime-dark'] {
+	--lime: #9ac90b; /* sampled from the badge */
+	--lime-bright: #b4e02a;
+	--black: #0e1012;
+
+	--color-bg-warm: #f4f5f2;
+	--color-bg-band: #eceee8;
+	--color-bg-tint: #eef6d8;
+	--color-ink: #15181c;
+	--color-ink-muted: #4b5058;
+	--color-line: #e2e4df;
+
+	--color-heading: var(--black);
+	--color-link: var(--black);
+	--color-link-hover: var(--black);
+	--color-link-underline: var(--lime);
+	--color-current: var(--lime);
+	--color-proof: var(--black);
+	--proof-mark: var(--lime);
+	--proof-mark-display: block;
+	--proof-weight: 600;
+
+	--btn-bg: var(--black);
+	--btn-text: #ffffff;
+	--btn-hover-bg: var(--lime);
+	--btn-hover-text: var(--black);
+
+	--hero-bg: #f4f5f2;
+	--hero-glow: #e6f2c2;
+	--hero-watermark-opacity: 0.05;
+	--hero-leading: 1.04;
+
+	--footer-bg: var(--black);
+	--footer-text: #b4b8bf;
+	--footer-strong: #ffffff;
+	--footer-line: rgb(255 255 255 / 0.12);
+	--footer-btn-bg: var(--lime);
+	--footer-btn-text: var(--black);
+
+	/* Saira's squared letters echo the badge lettering. */
+	--font-heading: 'Saira Variable', 'Inter Variable', system-ui, sans-serif;
+	--font-brand: 'Saira Variable', 'Inter Variable', system-ui, sans-serif;
+	--heading-weight: 600;
+	--heading-tracking: -0.01em;
+	--brand-weight: 700;
+	--brand-size: 1.0625rem;
+	--brand-tracking: 0.04em;
+	--brand-text-on-phones: none; /* the badge itself reads "The Katz Law Group" */
+	--brand-transform: uppercase;
+
+	/* Angular, like the logo. */
+	--radius-pill: 6px;
+	--radius-lg: 12px;
+	--radius-xl: 20px;
+}
+:root[data-theme='lime-light']:lang(he),
+:root[data-theme='lime-dark']:lang(he) {
+	--font-heading: 'Heebo Variable', Heebo, Arial, sans-serif;
+	--heading-weight: 700;
+	--heading-tracking: 0;
+}
+
+/* --- Lime dark: the hero becomes a black panel -------------------------- */
+:root[data-theme='lime-dark'] {
+	--hero-bg: var(--black);
+	--hero-glow: rgb(154 201 11 / 0.18);
+	--hero-heading: #ffffff;
+	--hero-ink: #e9ebee;
+	--hero-muted: #aeb3bb;
+	--hero-line: rgb(255 255 255 / 0.14);
+	--hero-proof: var(--lime);
+	--hero-btn-bg: var(--lime);
+	--hero-btn-text: var(--black);
+	--hero-btn-hover-bg: #ffffff;
+	--hero-btn-hover-text: var(--black);
+	--hero-focus: var(--lime);
+	--hero-watermark-opacity: 0.12;
+}
+
+/* --- Logo and watermark per theme --------------------------------------- */
+.brand-lime,
+.brand-lime-light,
+.brand-lime-dark {
+	display: none;
+}
+:root[data-theme^='lime'] .brand-classic {
+	display: none;
+}
+:root[data-theme^='lime'] .brand-lime,
+:root[data-theme='lime-light'] .brand-lime-light,
+:root[data-theme='lime-dark'] .brand-lime-dark {
+	display: inline-block;
+}
