@@ -15,6 +15,8 @@ These override anything below that disagrees with them. Add to this list as deci
 | 2026-12-04 | **Spanish is parked.** Launch in English and Hebrew. Keep the i18n setup able to add `es` later without restructuring. |
 | 2026-12-04 | **Upgrade in place, no `/legacy` folder.** The old site is preserved at git tag `legacy-site`, and its copy lives in `content-inventory.md`. |
 | 2026-12-04 | **Drop Tailwind and Flowbite.** Use design tokens plus scoped CSS with logical properties (the plan already marks Tailwind optional, and logical properties make RTL simpler). |
+| 2026-12-04 | **SvelteKit 2, not 3.** Kit 3 was released but needs Node 22.17+ (the dev machine has 22.13). The plan specifies Kit 2. Revisit after launch. Stack: Kit 2.70, Svelte 5, Vite 8, TypeScript 6, Paraglide 3 (URL strategy), mdsvex, enhanced-img, adapter-static. |
+| 2026-12-04 | **Fonts and accent:** Source Serif 4 (headings) + Inter (body); Frank Ruhl Libre + Heebo for Hebrew; deep green accent `#1F4D3A`, gold `#A8854F` for proof numbers. All are tokens in `src/app.css`, so they're easy to swap. |
 
 ## Goals
 
