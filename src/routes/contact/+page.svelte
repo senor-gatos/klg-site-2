@@ -5,7 +5,7 @@
 	import { firm, showPlaceholders } from '$lib/site';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import Prose from '$lib/components/Prose.svelte';
-	import ReviewNote from '$lib/components/ReviewNote.svelte';
+	import ConsultationForm from '$lib/components/ConsultationForm.svelte';
 	import Phone from '@lucide/svelte/icons/phone';
 	import Mail from '@lucide/svelte/icons/mail';
 	import MapPin from '@lucide/svelte/icons/map-pin';
@@ -37,10 +37,8 @@
 </PageHeader>
 
 <div class="container layout">
-	<div class="main">
-		<ReviewNote>The consultation form (name, contact, preferred language, case type) goes here in phase 6. Until then, the page offers phone and email.</ReviewNote>
-		<Prose><p.Body /></Prose>
-	</div>
+	<div class="form" id="form"><ConsultationForm /></div>
+	<div class="main"><Prose><p.Body /></Prose></div>
 
 	<aside aria-labelledby="ways-title">
 		<h2 id="ways-title">{m.contact_ways()}</h2>
@@ -99,15 +97,19 @@
 	.layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 22rem;
+		grid-template-areas: 'form aside' 'main aside';
 		gap: var(--space-8);
 		padding-block: var(--space-8) var(--space-section);
 	}
+	.form {
+		grid-area: form;
+		scroll-margin-block-start: 6rem;
+	}
 	.main {
-		display: grid;
-		gap: var(--space-6);
-		align-content: start;
+		grid-area: main;
 	}
 	aside {
+		grid-area: aside;
 		align-self: start;
 		position: sticky;
 		inset-block-start: 6rem;
@@ -163,10 +165,10 @@
 	@media (max-width: 899px) {
 		.layout {
 			grid-template-columns: 1fr;
+			grid-template-areas: 'form' 'aside' 'main';
 		}
 		aside {
 			position: static;
-			grid-row: 1;
 		}
 	}
 </style>

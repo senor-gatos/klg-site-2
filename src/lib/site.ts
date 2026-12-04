@@ -98,5 +98,13 @@ export const nav = [
 	{ path: '/contact', labelKey: 'nav_contact' }
 ] as const;
 
+/**
+ * Cloudflare Turnstile site key for the consultation form (public by design).
+ * Set PUBLIC_TURNSTILE_SITE_KEY in Netlify's build environment. Review and dev builds
+ * fall back to Cloudflare's test key, which always passes.
+ */
+export const turnstileSiteKey: string =
+	import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (reviewMode ? '1x00000000000000000000AA' : '');
+
 /** Where "Book a consultation" goes until the booking tool is chosen (phase 6). */
 export const bookPath = '/contact';

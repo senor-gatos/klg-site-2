@@ -1,0 +1,48 @@
+# Netlify: https://docs.netlify.com/configure-builds/file-based-configuration/
+# Every page is prerendered to static HTML; only /api/consultation runs as a function.
+
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Branch and pull-request previews are review builds: Design options panel,
+# outlined placeholders and drafts. Never the production site.
+[context.deploy-preview]
+  command = "npm run build:review"
+
+[context.branch-deploy]
+  command = "npm run build:review"
+
+# Old site URLs (content-inventory.md, "Redirects needed at launch").
+[[redirects]]
+  from = "/e2"
+  to = "/services/e2-treaty-investor"
+  status = 301
+
+[[redirects]]
+  from = "/immigration"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/l1"
+  to = "/services/l1-intracompany-transfer"
+  status = 301
+
+[[redirects]]
+  from = "/zila"
+  to = "/attorneys/zila-katz"
+  status = 301
+
+[[redirects]]
+  from = "/ira"
+  to = "/attorneys/ira-katz"
+  status = 301
+
+[[redirects]]
+  from = "/credits"
+  to = "/"
+  status = 301

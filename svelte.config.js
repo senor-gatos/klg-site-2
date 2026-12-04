@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-netlify';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
@@ -6,7 +6,8 @@ const config = {
 	extensions: ['.svelte', '.md'],
 	preprocess: [vitePreprocess()],
 	kit: {
-		adapter: adapter({ strict: true }),
+		// Netlify: every page is prerendered to static HTML; only /api/consultation runs as a function.
+		adapter: adapter(),
 		prerender: {
 			// Crawl both language roots; links from there find the rest.
 			entries: ['*', '/he'],

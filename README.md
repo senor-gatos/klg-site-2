@@ -17,6 +17,22 @@ npm run preview   # serve the build
 
 Node 22.12+ is required. 22.17+ is recommended: the Svelte CLI warns below it, and SvelteKit 3 needs it.
 
+## Deploying (Netlify)
+
+`netlify.toml` holds the build settings and the old-site redirects. Production runs `npm run build`; deploy previews and branch deploys run `npm run build:review`.
+
+The consultation form needs these environment variables (see `.env.example`):
+
+| Variable | What |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key. Verify `thekatzlawgroup.com` in Resend first (it gives you DNS records to add) |
+| `CONTACT_FROM_EMAIL` | Sender on the verified domain, e.g. `The Katz Law Group website <website@thekatzlawgroup.com>` |
+| `CONTACT_TO_EMAIL` | Where requests go (default `info@thekatzlawgroup.com`) |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public; needed at build time) |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret key |
+
+Without them, review and dev builds still work: Turnstile uses Cloudflare's test keys and the email is printed to the dev server's console instead of sent. A production build without them shows the form but answers "please call or email us".
+
 ## Where things live
 
 | Path | What |
@@ -26,6 +42,7 @@ Node 22.12+ is required. 22.17+ is recommended: the Svelte CLI warns below it, a
 | `src/lib/site.ts` | Firm facts and proof numbers; `confirmed: false` placeholders never ship |
 | `content/{en,he}/` | Editable copy: `practice-areas/*.md` (card text, icon, homepage `order` per variant, full guide below the frontmatter), `attorneys/*.md`, `posts/*.md` (`status: "draft"` never ships), `pages/*.md` (About, Contact, Startups, legal), `testimonials.json` (`confirmed: false` never ships) |
 | `placeholder/index.html` | Single-file "new website on the way" page for the live domain until launch |
+| `src/lib/consultation.ts`, `src/routes/api/consultation/`, `src/lib/server/` | Consultation form: shared validation, the endpoint, rate limit, Turnstile check and email sending |
 | `src/lib/content.ts` | Reads `/content`; components never hard-code copy |
 | `src/lib/variants.ts` | Homepage practice-area variants A/B and which one is the default |
 | `messages/en.json`, `messages/he.json` | UI strings (Paraglide). Use them in components as `m.key()` |

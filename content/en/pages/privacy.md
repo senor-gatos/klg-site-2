@@ -13,12 +13,13 @@ We collect as little as we can. We don't sell your information, and we don't use
 
 - **When you contact us.** If you call, email or send the consultation form, we receive what you give us: usually your name, contact details, preferred language and the type of case. We use it only to reply to you and to arrange a consultation.
 - **When you browse.** Our web host keeps standard server logs (such as IP address, browser type and the pages requested) for security and to keep the site running. We may use privacy-friendly analytics that count visits without cookies and without identifying you.
+- **Spam protection.** The consultation form uses Cloudflare Turnstile to check that it was sent by a person. Turnstile may process technical information about your browser and connection for that purpose.
 
 ## What we don't do
 
 - We don't sell or rent your information.
 - We don't use advertising or cross-site tracking cookies.
-- We don't store form messages in a database on this website. They are sent to us by email.
+- We don't store form messages in a database on this website. They are delivered to us by email through an email delivery service (Resend).
 
 ## Sensitive information
 
