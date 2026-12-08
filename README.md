@@ -40,6 +40,18 @@ Optional, for search and analytics:
 
 Without the form variables, review and dev builds still work: Turnstile uses Cloudflare's test keys and the email is printed to the dev server's console instead of sent. A production build without them shows the form but answers "please call or email us".
 
+### Placeholder, then launch
+
+Until launch, Netlify's production branch is `placeholder`: a branch with no shared history that holds only `placeholder/index.html` (as `index.html`) and its own `netlify.toml` (no build; every other path redirects to `/`). If you edit `placeholder/index.html` here, copy it onto that branch too.
+
+To launch the new site:
+
+1. Merge `redesign` into `main`.
+2. In Netlify, add the environment variables above to the production context.
+3. Site configuration > Build & deploy > Branches: set the production branch to `main`, then trigger a deploy.
+
+To roll back, open Deploys in Netlify and publish the last placeholder deploy.
+
 ## Where things live
 
 | Path | What |
