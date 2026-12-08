@@ -1,0 +1,14 @@
+# Temporary "new website on the way" page for the live domain.
+# Netlify's production branch points here until the new site launches;
+# then switch the production branch to main (see README on main).
+
+[build]
+  publish = "."
+  command = ""
+
+# Old links (/e2, /zila, ...) land on the placeholder instead of a 404.
+# "/" itself is served from index.html, since redirects don't override real files.
+[[redirects]]
+  from = "/*"
+  to = "/"
+  status = 302
