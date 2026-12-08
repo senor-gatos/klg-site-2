@@ -13,12 +13,14 @@
   main{max-width:34rem}
   .logo{width:min(13rem,55vw);height:auto;display:block;margin:0 auto 2rem}
   h1{text-wrap:balance;margin:0 0 .75rem;font:400 clamp(1.75rem,5vw,2.4rem)/1.2 Georgia,"Times New Roman",serif;color:#202046}
-  p{margin:0 0 1rem;color:#4a4a5a}
+  p{margin:0 0 1rem;color:#4a4a5a;text-wrap:balance}
   .contact{margin:2rem 0;display:grid;gap:.4rem;font-size:1.05rem}
   a{color:#202046;font-weight:600;text-underline-offset:.2em}
   .btn{justify-self:center;display:inline-block;margin-top:.5rem;padding:.8rem 1.6rem;border-radius:999px;background:#202046;color:#fff;text-decoration:none}
   .btn:hover,.btn:focus-visible{background:#9A7440}
-  .he{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e4dfd5}
+  .he{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e4dfd5}
+  .he h2{margin:0 0 .5rem;font:600 1.35rem/1.3 "Frank Ruhl Libre",David,"Times New Roman",serif;color:#202046}
+  .he .contact{margin:1.25rem 0 0}
   small{display:block;margin-top:2rem;font-size:.75rem;color:#77778a}
 </style>
 </head>
@@ -30,11 +32,15 @@
   <div class="contact">
     <a class="btn" href="tel:+12125376714">Call (212) 537-6714</a>
     <a href="mailto:info@thekatzlawgroup.com">info@thekatzlawgroup.com</a>
-    <span>75 South Broadway, White Plains, NY 10601</span>
   </div>
-  <div class="he" lang="he" dir="rtl">
-    <p><strong>האתר החדש שלנו בדרך.</strong> בינתיים אנחנו זמינים בטלפון <bdi dir="ltr">(212) 537-6714</bdi> ובדוא״ל <bdi dir="ltr">info@thekatzlawgroup.com</bdi>. מדברים עברית.</p>
-  </div>
+  <section class="he" lang="he" dir="rtl">
+    <h2>האתר החדש שלנו בדרך</h2>
+    <p>אנחנו כאן וממשיכים לעבוד כרגיל.<br>אפשר לפנות אלינו בטלפון או בדוא״ל, גם בעברית.</p>
+    <div class="contact">
+      <a href="tel:+12125376714" dir="ltr">(212) 537-6714</a>
+      <a href="mailto:info@thekatzlawgroup.com" dir="ltr">info@thekatzlawgroup.com</a>
+    </div>
+  </section>
   <small><strong>Attorney Advertising.</strong> Prior results do not guarantee a similar outcome. This page is general information, not legal advice. &copy; 2026 The Katz Law Group, P.C.</small>
 </main>
 </body>
